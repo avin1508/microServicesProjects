@@ -24,7 +24,7 @@ authService.register = async (data) => {
 
         const user = await User.create(newUser)
 
-        const token = jwt.sign({email: user.email}, process.env.JWT_SECRET, { expiresIn: '1d'})
+        const token = jwt.sign({email: user.email, userId: user._id}, process.env.JWT_SECRET, { expiresIn: '1d'})
 
         return {
             message: "user registered Sucessfully",
@@ -59,7 +59,8 @@ authService.login = async (data) => {
         user.lastLoginAt = new Date();
         await user.save();
 
-        const token = jwt.sign({email: user.email}, process.env.JWT_SECRET, {expiresIn: '1d'})
+
+        const token = jwt.sign({email: user.email, userId: user._id}, process.env.JWT_SECRET, {expiresIn: '1d'})
         return {
             message: "Login Sucessfully",
             data: {
